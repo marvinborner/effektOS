@@ -1,6 +1,3 @@
-[submodule "libraries/flanterm"]
-	path = libraries/flanterm
-	url = https://codeberg.org/Mintsuki/Flanterm.git
 [submodule "limine"]
 	path = limine
 	url = https://codeberg.org/Limine/Limine.git

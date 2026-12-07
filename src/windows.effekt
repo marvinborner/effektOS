@@ -10,8 +10,6 @@ import ui/truetype
 import system/calls
 
 import apps/menu
-import apps/klock
-import apps/kalkulator
 
 def start { inputs: => Nothing / Input }: Nothing / { Output, System } = {
   with on[WrongFormat].panic
@@ -20,9 +18,5 @@ def start { inputs: => Nothing / Input }: Nothing / { Output, System } = {
 
   with compositor
   with def handlers = manager {inputs}
-  processes([
-    menu::app(),
-    klock::app(),
-    kalkulator::app()
-  ], box from) { app => (app.start)() } {handlers}
+  processes([menu::app()], box from) { app => (app.start)() } {handlers}
 }
