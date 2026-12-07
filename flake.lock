@@ -1,0 +1,65 @@
+{
+  "nodes": {
+    "effekt-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "sbt-derivation": "sbt-derivation"
+      },
+      "locked": {
+        "lastModified": 1796061598,
+        "narHash": "sha256-CL2t7eCi+E2393L4RAxso5wG8WTcDNiYxMUnVX30D6A=",
+        "owner": "jiribenes",
+        "repo": "effekt-nix",
+        "rev": "0db6f3c5ffc1cae85b4fd11c65a2a8292dd8781c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jiribenes",
+        "repo": "effekt-nix",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796122893,
+        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "effekt-nix": "effekt-nix",
+        "nixpkgs": "nixpkgs"
+      }
+    },
+    "sbt-derivation": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1698464090,
+        "narHash": "sha256-Pnej7WZIPomYWg8f/CZ65sfW85IfIUjYhphMMg7/LT0=",
+        "owner": "zaninime",
+        "repo": "sbt-derivation",
+        "rev": "6762cf2c31de50efd9ff905cbcc87239995a4ef9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zaninime",
+        "repo": "sbt-derivation",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
