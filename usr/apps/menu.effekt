@@ -6,7 +6,7 @@ import system/calls
 import system/process
 
 import apps/ipc
-import apps/clock
+import apps/klock
 import apps/edit
 import apps/team
 import apps/kalkulator
@@ -28,7 +28,7 @@ def view() = {
   with grid(4)
   with colors(text = colors::white, background = colors::magenta)
   button(Spawn(ipc::app()), "Demo")
-  button(Spawn(clock::app()), "Clock")
+  button(Spawn(klock::app()), "Klock")
   button(Spawn(edit::app()), "Edit")
   button(Spawn(team::app()), "Team")
   button(Spawn(kalkulator::app()), "Kalk")

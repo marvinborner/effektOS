@@ -10,7 +10,7 @@ import ui/truetype
 import system/calls
 
 import apps/menu
-import apps/clock
+import apps/klock
 import apps/kalkulator
 
 def start { inputs: => Nothing / Input }: Nothing / { Output, System } = {
@@ -22,7 +22,7 @@ def start { inputs: => Nothing / Input }: Nothing / { Output, System } = {
   with def handlers = manager {inputs}
   processes([
     menu::app(),
-    clock::app(),
+    klock::app(),
     kalkulator::app()
   ], box from) { app => (app.start)() } {handlers}
 }
