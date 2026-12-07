@@ -187,7 +187,7 @@ def layouting[Ev](window: Window, ?font: Font) { handle: Ev => Unit } { view: =>
     body.geometry.fill(do backgroundColor())
     with propagate(pointer)
     arrange([body.geometry.bounds]) { view() }
-    // do dirty(window, body)
+    do dirty(window, body)
   }
 
   def resized(size: Vector): Unit = {
