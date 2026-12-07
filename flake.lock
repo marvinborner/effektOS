@@ -8,11 +8,11 @@
         "sbt-derivation": "sbt-derivation"
       },
       "locked": {
-        "lastModified": 1796061598,
-        "narHash": "sha256-CL2t7eCi+E2393L4RAxso5wG8WTcDNiYxMUnVX30D6A=",
+        "lastModified": 1796653335,
+        "narHash": "sha256-krY4lDszI0rqoQ2xN4nfQlyAYNx3AdphLA28pasT5Uw=",
         "owner": "jiribenes",
         "repo": "effekt-nix",
-        "rev": "0db6f3c5ffc1cae85b4fd11c65a2a8292dd8781c",
+        "rev": "f1903eeef017c1eee65446e2a7716efec71e9b4c",
         "type": "github"
       },
       "original": {
