@@ -22,3 +22,9 @@ def assert(x: Bool) =
 def assert(x: Bool, msg: String) =
   if (x) ()
   else panic(s"\n!!!\nassertion failed: ${msg}!\n!!!\n")
+
+extern def report(msg: String) at io: Nothing =
+  llvm """
+    call void @erasePositive(%Pos ${msg})
+    ret %Pos zeroinitializer
+  """

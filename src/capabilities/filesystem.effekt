@@ -3,10 +3,23 @@
 import io/error
 import system/filesystem
 
-extern def count() at io: Int = c "c_fs_count"
-extern def size(index: Int) at io: Int = c "c_fs_size ${index}"
-extern def path(index: Int) at io: String = c "c_fs_path"
-extern def contents(index: Int) at io: ByteArray = c "c_fs_read"
+namespace ffi {
+  extern def count() at io: C::Int64 = c "c_fs_count"
+  extern def size(index: C::Int64) at io: C::Int64 = c "c_fs_size"
+  extern def path(index: C::Int64) at io: C::String = c "c_fs_path"
+}
+
+def count(): Int = C::toInt(ffi::count())
+def size(index: Int): Int = C::toInt(ffi::size(C::Int64(index)))
+def path(index: Int): String = C::toString(ffi::path(C::Int64(index)))
+
+extern llvm """
+  declare %Pos @c_fs_read(%Int)
+"""
+extern def contents(index: Int) at io: ByteArray = llvm """
+  %r = call %Pos @c_fs_read(%Int ${index})
+  ret %Pos %r
+"""
 
 def find(name: String): File / Exception[IOError] = {
   def go(index: Int): File =

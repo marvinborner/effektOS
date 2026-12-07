@@ -235,6 +235,14 @@ void heap_free(heap_t *heap, void *p)
 	add_node(heap->bins[get_bin_index(head->size)], head);
 }
 
+size_t heap_usable_size(void *p)
+{
+	if (p == NULL)
+		return 0;
+	node_t *head = (node_t *)((char *)p - offset);
+	return head->size;
+}
+
 void *memcpy(void *dest, const void *src, size_t n);
 void *heap_realloc(heap_t *heap, void *p, size_t sz)
 {

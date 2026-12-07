@@ -1,1 +1,1 @@
-common/ and llvm/ are taken from upstream Effekt and slightly patched (goal is to require no patches)
+Effekt's standard library is used as installed; baremetal/runtime.c provides what it expects from the host

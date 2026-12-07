@@ -12,6 +12,13 @@ import ui/geometry
 
 record Font(data: ByteArray, info: ByteArray)
 
+extern llvm """
+  declare %Pos @c_ttf_init(%Pos)
+  declare %Int @c_ttf_baseline(%Pos, %Int)
+  declare %Double @c_ttf_step(%Pos, %Int, %Int)
+  declare %Pos @c_ttf_glyph(%Pos, %Int, %Int)
+"""
+
 /// header of `internal::glyph`
 namespace header {
   val WIDTH = 0
@@ -23,16 +30,28 @@ namespace header {
 
 namespace internal {
   /// font's private state or empty
-  extern def init(data: ByteArray) at io: ByteArray = c "c_ttf_init"
+  extern def init(data: ByteArray) at io: ByteArray = llvm """
+    %r = call %Pos @c_ttf_init(%Pos ${data})
+    ret %Pos %r
+  """
 
   /// distance from top of `pixels` height to baseline
-  extern def baseline(info: ByteArray, pixels: Int) at io: Int = c "c_ttf_baseline"
+  extern def baseline(info: ByteArray, pixels: Int) at io: Int = llvm """
+    %r = call %Int @c_ttf_baseline(%Pos ${info}, %Int ${pixels})
+    ret %Int %r
+  """
 
   /// horizontal advance of `codepoint` of `size`
-  extern def step(info: ByteArray, size: Int, codepoint: Int) at io: Double = c "c_ttf_step"
+  extern def step(info: ByteArray, size: Int, codepoint: Int) at io: Double = llvm """
+    %r = call %Double @c_ttf_step(%Pos ${info}, %Int ${size}, %Int ${codepoint})
+    ret %Double %r
+  """
 
   /// glyph of given `size` and `codepoint`
-  extern def glyph(info: ByteArray, size: Int, codepoint: Int) at io: ByteArray = c "c_ttf_glyph"
+  extern def glyph(info: ByteArray, size: Int, codepoint: Int) at io: ByteArray = llvm """
+    %r = call %Pos @c_ttf_glyph(%Pos ${info}, %Int ${size}, %Int ${codepoint})
+    ret %Pos %r
+  """
 
   /// u32 to i32 as i64
   def signed(word: Int): Int = if (word >= 1.bitwiseShl(31)) word - 1.bitwiseShl(32) else word

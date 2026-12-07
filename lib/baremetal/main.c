@@ -34,17 +34,19 @@ REQUEST static volatile struct limine_stack_size_request stack_size_request = {
 
 #define STB_SPRINTF_IMPLEMENTATION
 #define STB_SPRINTF_DECORATE(name) name
-#include "../baremetal/stb_sprintf.h"
+#include "stb_sprintf.h"
 
-#include "../baremetal/heap.c"
-#include "../baremetal/memory.c"
+#include "heap.c"
+#include "memory.c"
 
+#define _MALLOC_H 1
 #include "types.c"
 #include "bytearray.c"
-#include "panic.c"
 
-#include "../baremetal/filesystem.c"
-#include "../baremetal/x86/interrupts.c"
+#include "runtime.c"
+
+#include "filesystem.c"
+#include "x86/interrupts.c"
 
 #include "../shared/ui/truetype.c" // TODO: probably wrong place
 

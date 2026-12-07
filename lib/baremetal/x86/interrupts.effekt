@@ -5,7 +5,6 @@ import x86/commands
 import panic
 
 extern llvm """
-  declare %Pos @c_idt_init()
   declare %Pos @c_install_exception_handler(%Neg)
   declare %Pos @c_install_interrupt_handler(%Neg)
 """
@@ -22,11 +21,7 @@ extern def installInterruptHandler(callback: Int => Unit at {io, global}) at {io
     ret %Pos zeroinitializer
   """
 
-extern def initIDT() at {io}: Unit =
-  llvm """
-    call void @c_idt_init()
-    ret %Pos zeroinitializer
-  """
+extern def initIDT() at {io}: C::Void = c "c_idt_init"
 
 def newHandler(inbox: Ref[List[Int]]): Int => Unit at {io, global} = {
   val handler: Int => Unit at {io, global} = box { i =>

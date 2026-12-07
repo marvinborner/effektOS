@@ -1,6 +1,8 @@
 QEMU=qemu-system-x86_64
-LIBRARY := lib/common/
-EFFEKTFLAGS := --build --backend llvm --optimize --baremetal -l $(LIBRARY) --clang-includes limine.h --includes src/ lib/baremetal/ lib/shared/ usr/
+EFFEKT_RUNTIME ?= $(abspath $(dir $(realpath $(shell command -v effekt)))../libraries/llvm)
+CFLAGS := -O2 -Wall -Wextra -pedantic -Wno-override-module -ffreestanding -fno-stack-protector -fno-stack-check -fno-lto -fno-PIC -fno-pie -ffunction-sections -fdata-sections -nostdlib -fno-exceptions -fno-unwind-tables -fno-asynchronous-unwind-tables -m64 -march=x86-64 -mabi=sysv -mno-80387 -mno-mmx -msse -msse2 -mno-red-zone -mcmodel=kernel -static -ggdb3 -Ilimine.h
+EFFEKTFLAGS := --compile --backend llvm --optimize --includes src/ lib/baremetal/ lib/shared/ usr/
+LLFLAGS := -mllvm -enable-shrink-wrap=false
 RESOURCES := $(shell find usr/res -type f)
 
 all: image.hdd
@@ -14,8 +16,14 @@ out/interrupts.o: lib/baremetal/x86/interrupts.asm
 out/fpu.o: lib/baremetal/x86/fpu.asm
 	nasm -f elf64 $< -o $@
 
-out/main.o: lib/limine.h
+out/main.ll: lib/limine.h
 	effekt src/main.effekt $(EFFEKTFLAGS)
+
+out/main.ll.o: out/main.ll
+	clang -c $< $(CFLAGS) $(LLFLAGS) -o $@
+
+out/main.o: lib/baremetal/main.c out/main.ll
+	clang -c $< $(CFLAGS) -I$(EFFEKT_RUNTIME) -o $@
 
 out/limine.conf: limine.conf $(RESOURCES)
 	mkdir -p out
@@ -24,7 +32,7 @@ out/limine.conf: limine.conf $(RESOURCES)
 		echo "    module_path: boot():/res/$${res#usr/res/}" >> $@; \
 	done
 
-out/effektos: out/main.o out/interrupts.o out/fpu.o
+out/effektos: out/main.o out/main.ll.o out/interrupts.o out/fpu.o
 	ld -m elf_x86_64 -nostdlib -static -z max-page-size=0x1000 --gc-sections -T linker.lds -o $@ out/main.o out/main.ll.o out/interrupts.o out/fpu.o
 
 ovmf/OVMF.fd:

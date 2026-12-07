@@ -147,6 +147,14 @@ void *calloc(size_t n, size_t size)
 	return p;
 }
 
+size_t malloc_usable_size(void *ptr)
+{
+	unsigned long flags = enter_allocator();
+	size_t size = heap_usable_size(ptr);
+	leave_allocator(flags);
+	return size;
+}
+
 void free(void *ptr)
 {
 	unsigned long flags = enter_allocator();

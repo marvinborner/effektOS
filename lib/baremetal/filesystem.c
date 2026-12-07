@@ -29,15 +29,12 @@ Int c_fs_size(Int index)
 	return !file ? 0 : (Int)file->size;
 }
 
-struct Pos c_fs_path(Int index);
-struct Pos c_fs_path(Int index)
+char *c_fs_path(Int index);
+char *c_fs_path(Int index)
 {
 	struct limine_file *file = c_fs_file(index);
 
-	if (!file)
-		return c_bytearray_new(0);
-
-	return c_bytearray_from_nullterminated_string(file->path);
+	return !file ? "" : file->path;
 }
 
 struct Pos c_fs_read(Int index);
