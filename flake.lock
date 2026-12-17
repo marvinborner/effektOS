@@ -8,11 +8,11 @@
         "sbt-derivation": "sbt-derivation"
       },
       "locked": {
-        "lastModified": 1796653335,
-        "narHash": "sha256-krY4lDszI0rqoQ2xN4nfQlyAYNx3AdphLA28pasT5Uw=",
+        "lastModified": 1797355290,
+        "narHash": "sha256-KiZxJjF+zZ3U7Y4YMuGOoA99x64Oxr4B9c+ccmh/SEY=",
         "owner": "jiribenes",
         "repo": "effekt-nix",
-        "rev": "f1903eeef017c1eee65446e2a7716efec71e9b4c",
+        "rev": "7ae6849c0001213ff400cf8fd5f7fffdc0773256",
         "type": "github"
       },
       "original": {
@@ -23,11 +23,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796307004,
-        "narHash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw=",
+        "lastModified": 1797227151,
+        "narHash": "sha256-ngcVGdmNiR216ZvosPOuNyeOrzyBwdx9WIrsmA9M+b8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "9166c1c574e359658c018c4a8a852ded7e553a18",
+        "rev": "72a34294124e3cd4456561593ca31c92dfe2faa2",
         "type": "github"
       },
       "original": {
